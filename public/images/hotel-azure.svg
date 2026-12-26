@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="azSky" x1="600" y1="0" x2="600" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B132B"/><stop offset="45%" stop-color="#1C2541"/><stop offset="78%" stop-color="#3A506B"/><stop offset="100%" stop-color="#C27D54"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="72%" cy="56%" r="36%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.85"/><stop offset="32%" stop-color="#F59E0B" stop-opacity="0.35"/><stop offset="100%" stop-color="#0B132B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sea" x1="600" y1="470" x2="600" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A5F"/><stop offset="50%" stop-color="#0F1F38"/><stop offset="100%" stop-color="#060D1A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#azSky)"/>
+  <rect width="1200" height="750" fill="url(#sunGlow)"/>
+  <circle cx="860" cy="420" r="68" fill="#FEF3C7" fill-opacity="0.88"/>
+  <!-- Ocean -->
+  <rect x="0" y="470" width="1200" height="280" fill="url(#sea)"/>
+  <!-- Sun reflection -->
+  <g fill="#FDE68A" opacity="0.28">
+    <rect x="770" y="482" width="180" height="5" rx="2.5"/>
+    <rect x="740" y="502" width="240" height="4" rx="2"/>
+    <rect x="780" y="528" width="160" height="3.5" rx="2"/>
+    <rect x="720" y="560" width="280" height="3" rx="1.5"/>
+    <rect x="795" y="600" width="130" height="2.5" rx="1.5"/>
+  </g>
+  <!-- Coastal Cliffside Resort Terraces -->
+  <polygon points="0,460 320,380 560,440 660,550 0,680" fill="#0A101E"/>
+  <rect x="90" y="290" width="380" height="110" rx="4" fill="#0F172A" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="115" y="314" width="330" height="62" rx="2" fill="#F59E0B" fill-opacity="0.5"/>
+  <rect x="170" y="400" width="410" height="100" rx="4" fill="#111C31" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="195" y="422" width="360" height="54" rx="2" fill="#FDE68A" fill-opacity="0.45"/>
+  <!-- Infinity pool terrace -->
+  <rect x="260" y="510" width="390" height="26" rx="3" fill="#38BDF8" fill-opacity="0.45"/>
+  <line x1="260" y1="510" x2="650" y2="510" stroke="#E0F2FE" stroke-width="2" stroke-opacity="0.7"/>
+  <!-- Lanterns -->
+  <g fill="#FDE68A">
+    <circle cx="140" cy="495" r="5"/><circle cx="240" cy="515" r="5"/><circle cx="590" cy="505" r="5"/>
+  </g>
+  <!-- Palms silhouette -->
+  <path d="M80 460 Q95 360 72 280 M72 280 Q40 265 20 295 M72 280 Q110 258 135 285 M72 280 Q50 245 25 250 M72 280 Q105 240 130 242" stroke="#050811" stroke-width="5" stroke-linecap="round" fill="none"/>
+</svg>

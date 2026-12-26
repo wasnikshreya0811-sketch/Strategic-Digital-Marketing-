@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Blogs — Hospitality Tech, Node.js, AI &amp; Smart IoT | SW Hotels</title>
+  <meta name="description" content="Read in-depth technical blogs from the SW Hotels engineering team covering Node.js + SQLite booking systems, AI personalization & dynamic pricing, and smart-room MQTT IoT architecture.">
+  <meta name="keywords" content="hospitality tech blog, Node.js SQLite booking engine, AI dynamic pricing hotels, smart room IoT MQTT, SW Hotels engineering">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sw-hotels.onrender.com/blogs">
+  <meta property="og:type" content="blog">
+  <meta property="og:title" content="SW Hotels Engineering &amp; Technical Blogs">
+  <meta property="og:description" content="Deep-dive articles on backend booking architecture, AI dynamic pricing, and smart hotel IoT.">
+  <meta property="og:url" content="https://sw-hotels.onrender.com/blogs">
+  <meta property="og:image" content="/images/blog-cloud-booking.svg">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <script>(function(){try{if(localStorage.getItem('sw_hotels_theme')==='light'){document.documentElement.classList.remove('dark');}}catch(e){}})();</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="sw-navbar"></header>
+
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-14">
+    <div class="max-w-3xl mb-12 animate-fade-up">
+      <p class="text-xs font-bold uppercase tracking-[0.25em] text-amber-600 dark:text-amber-300 mb-2">SW Engineering Journal</p>
+      <h1 class="font-serif-luxury text-4xl sm:text-5xl font-bold">Technical Blogs &amp; Architecture Insights</h1>
+      <p class="text-slate-600 dark:text-slate-400 mt-4 leading-relaxed">
+        Deep-dive engineering articles on how we build fast booking systems, apply AI personalization responsibly, and design energy-efficient smart hotel rooms.
+      </p>
+    </div>
+
+    <!-- Search & Category Pills -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+      <div id="blog-categories" class="flex flex-wrap gap-2">
+        <button data-cat="all" class="cat-pill px-4 py-2 rounded-full text-xs font-semibold bg-amber-500 text-slate-950 transition">All Topics</button>
+      </div>
+      <div class="w-full md:w-72">
+        <input id="blog-search" type="text" placeholder="Search articles or tags..." class="sw-input !py-2.5 !text-sm">
+      </div>
+    </div>
+
+    <div id="blogs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="glass-card rounded-3xl h-96 skeleton"></div>
+      <div class="glass-card rounded-3xl h-96 skeleton"></div>
+      <div class="glass-card rounded-3xl h-96 skeleton"></div>
+    </div>
+  </main>
+
+  <footer id="sw-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/theme.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/blogs.js"></script>
+</body>
+</html>

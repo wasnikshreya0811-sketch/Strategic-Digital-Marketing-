@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="mtSky" x1="600" y1="0" x2="600" y2="550" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050914"/><stop offset="60%" stop-color="#132238"/><stop offset="100%" stop-color="#27344A"/>
+    </linearGradient>
+    <radialGradient id="lodgeGlow" cx="50%" cy="62%" r="35%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.4"/><stop offset="100%" stop-color="#050914" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#mtSky)"/>
+  <rect width="1200" height="750" fill="url(#lodgeGlow)"/>
+  <!-- Snow-capped mountains -->
+  <polygon points="0,560 220,240 480,560" fill="#0E1729"/>
+  <polygon points="220,240 165,320 220,305 275,325" fill="#94A3B8" fill-opacity="0.35"/>
+  <polygon points="340,560 660,160 980,560" fill="#111C33"/>
+  <polygon points="660,160 580,260 660,235 745,265" fill="#CBD5E1" fill-opacity="0.38"/>
+  <polygon points="780,560 1050,230 1260,560" fill="#0C1425"/>
+  <!-- Foreground ridge -->
+  <path d="M0 540 Q320 490 600 530 T1200 510 L1200 750 L0 750 Z" fill="#060B15"/>
+  <!-- Modern A-frame glass mountain lodge -->
+  <polygon points="390,560 600,320 810,560" fill="#0A0F1D" stroke="#D4AF37" stroke-opacity="0.7" stroke-width="3"/>
+  <polygon points="445,556 600,366 755,556" fill="#F59E0B" fill-opacity="0.48"/>
+  <line x1="600" y1="366" x2="600" y2="556" stroke="#0A0F1D" stroke-width="8"/>
+  <line x1="485" y1="490" x2="715" y2="490" stroke="#0A0F1D" stroke-width="6"/>
+  <!-- Side wing -->
+  <rect x="760" y="455" width="210" height="105" fill="#0B1120" stroke="#D4AF37" stroke-opacity="0.4" stroke-width="2"/>
+  <rect x="785" y="480" width="160" height="58" fill="#FDE68A" fill-opacity="0.38"/>
+  <!-- Pine silhouettes -->
+  <g fill="#04070E">
+    <polygon points="120,620 155,470 190,620"/><polygon points="200,640 245,450 290,640"/>
+    <polygon points="990,630 1035,445 1080,630"/><polygon points="1075,650 1120,480 1165,650"/>
+  </g>
+</svg>

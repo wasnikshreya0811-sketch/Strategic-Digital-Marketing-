@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="b2Bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070A16"/><stop offset="55%" stop-color="#17142B"/><stop offset="100%" stop-color="#0B1324"/>
+    </linearGradient>
+    <radialGradient id="aiCore" cx="50%" cy="50%" r="38%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.38"/><stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.18"/><stop offset="100%" stop-color="#070A16" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#b2Bg)"/>
+  <rect width="1200" height="675" fill="url(#aiCore)"/>
+  <!-- Neural rings -->
+  <circle cx="600" cy="338" r="245" stroke="#D4AF37" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="10 8"/>
+  <circle cx="600" cy="338" r="175" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1.5"/>
+  <circle cx="600" cy="338" r="105" stroke="#FDE68A" stroke-opacity="0.5" stroke-width="2"/>
+  <!-- Stylized geometric hotel spire in center -->
+  <polygon points="600,190 660,338 600,485 540,338" fill="#0F172A" stroke="#FDE68A" stroke-width="2.5"/>
+  <polygon points="600,235 634,338 600,440 566,338" fill="#F59E0B" fill-opacity="0.3"/>
+  <!-- Neural network links -->
+  <g stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.8">
+    <line x1="250" y1="180" x2="465" y2="250"/><line x1="250" y1="340" x2="425" y2="338"/>
+    <line x1="250" y1="500" x2="465" y2="420"/><line x1="950" y1="180" x2="735" y2="250"/>
+    <line x1="950" y1="340" x2="775" y2="338"/><line x1="950" y1="500" x2="735" y2="420"/>
+  </g>
+  <g stroke="#FDE68A" stroke-opacity="0.5" stroke-width="1.5">
+    <line x1="465" y1="250" x2="600" y2="190"/><line x1="735" y1="250" x2="600" y2="190"/>
+    <line x1="465" y1="420" x2="600" y2="485"/><line x1="735" y1="420" x2="600" y2="485"/>
+  </g>
+  <!-- Glowing nodes -->
+  <g>
+    <circle cx="250" cy="180" r="14" fill="#0B1324" stroke="#38BDF8" stroke-width="2.5"/>
+    <circle cx="250" cy="340" r="18" fill="#0B1324" stroke="#FDE68A" stroke-width="2.5"/>
+    <circle cx="250" cy="500" r="14" fill="#0B1324" stroke="#A78BFA" stroke-width="2.5"/>
+    <circle cx="950" cy="180" r="14" fill="#0B1324" stroke="#A78BFA" stroke-width="2.5"/>
+    <circle cx="950" cy="340" r="18" fill="#0B1324" stroke="#38BDF8" stroke-width="2.5"/>
+    <circle cx="950" cy="500" r="14" fill="#0B1324" stroke="#FDE68A" stroke-width="2.5"/>
+    <circle cx="465" cy="250" r="9" fill="#38BDF8"/>
+    <circle cx="735" cy="250" r="9" fill="#FDE68A"/>
+    <circle cx="465" cy="420" r="9" fill="#FDE68A"/>
+    <circle cx="735" cy="420" r="9" fill="#38BDF8"/>
+    <circle cx="600" cy="338" r="14" fill="#FDE68A"/>
+  </g>
+</svg>

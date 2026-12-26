@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Control Panel | SW Hotels Management</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <script>(function(){try{if(localStorage.getItem('sw_hotels_theme')==='light'){document.documentElement.classList.remove('dark');}}catch(e){}})();</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="sw-navbar"></header>
+
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Top Header -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.25em] text-amber-600 dark:text-amber-300 mb-1">Administrator Workspace</p>
+        <h1 class="font-serif-luxury text-3xl sm:text-4xl font-bold">SW Hotels Control Center</h1>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <button type="button" onclick="openAdminBookingModal()" class="btn-gold px-4 py-2.5 rounded-xl text-xs sm:text-sm">+ Add Booking</button>
+        <button type="button" onclick="openHotelModal()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border border-amber-500/40 text-amber-600 dark:text-amber-300 hover:bg-amber-500/15 transition">+ Add Hotel</button>
+      </div>
+    </div>
+
+    <!-- Responsive Tab Navigation -->
+    <div class="flex gap-2 overflow-x-auto pb-3 mb-8 border-b border-slate-200 dark:border-slate-800" role="tablist">
+      <button data-tab="overview" class="admin-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold bg-amber-500 text-slate-950 transition">Overview</button>
+      <button data-tab="hotels" class="admin-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">Hotels</button>
+      <button data-tab="rooms" class="admin-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">Rooms &amp; Prices</button>
+      <button data-tab="discounts" class="admin-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">Discounts</button>
+      <button data-tab="bookings" class="admin-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">Bookings</button>
+      <button data-tab="blogs" class="admin-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">Tech Blogs</button>
+      <button data-tab="users" class="admin-tab shrink-0 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 transition">Users</button>
+    </div>
+
+    <!-- OVERVIEW TAB -->
+    <section id="tab-overview" class="admin-panel space-y-8">
+      <div id="kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="glass-card rounded-2xl h-28 skeleton"></div>
+        <div class="glass-card rounded-2xl h-28 skeleton"></div>
+        <div class="glass-card rounded-2xl h-28 skeleton"></div>
+        <div class="glass-card rounded-2xl h-28 skeleton"></div>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="font-serif-luxury text-xl font-bold">Recent Bookings</h2>
+          <button type="button" onclick="switchTab('bookings')" class="text-xs font-semibold text-amber-600 dark:text-amber-300 hover:underline">View all →</button>
+        </div>
+        <div id="overview-bookings-table" class="overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- HOTELS TAB -->
+    <section id="tab-hotels" class="admin-panel hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="font-serif-luxury text-2xl font-bold">Manage Hotels</h2>
+        <button type="button" onclick="openHotelModal()" class="btn-gold px-5 py-2.5 rounded-xl text-sm">+ Add New Hotel</button>
+      </div>
+      <div id="admin-hotels-list" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </section>
+
+    <!-- ROOMS TAB -->
+    <section id="tab-rooms" class="admin-panel hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="font-serif-luxury text-2xl font-bold">Manage Rooms &amp; Prices</h2>
+        <button type="button" onclick="openRoomModal()" class="btn-gold px-5 py-2.5 rounded-xl text-sm">+ Add Room &amp; Price</button>
+      </div>
+      <div class="glass-card rounded-3xl overflow-hidden">
+        <div id="admin-rooms-table" class="overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- DISCOUNTS TAB -->
+    <section id="tab-discounts" class="admin-panel hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="font-serif-luxury text-2xl font-bold">Manage Discounts &amp; Promo Codes</h2>
+        <button type="button" onclick="openDiscountModal()" class="btn-gold px-5 py-2.5 rounded-xl text-sm">+ Add Discount</button>
+      </div>
+      <div id="admin-discounts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- BOOKINGS TAB -->
+    <section id="tab-bookings" class="admin-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <h2 class="font-serif-luxury text-2xl font-bold">All Bookings</h2>
+        <div class="flex flex-wrap gap-2.5">
+          <input id="bk-filter-search" type="text" placeholder="Search ref, guest, hotel..." class="sw-input !py-2 !text-sm !w-52">
+          <select id="bk-filter-status" class="sw-input !py-2 !text-sm !w-36">
+            <option value="all">All Status</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="checked_in">Checked In</option>
+            <option value="completed">Completed</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+          <button type="button" onclick="openAdminBookingModal()" class="btn-gold px-4 py-2 rounded-xl text-sm">+ Add Booking</button>
+        </div>
+      </div>
+      <div class="glass-card rounded-3xl overflow-hidden">
+        <div id="admin-bookings-table" class="overflow-x-auto"></div>
+      </div>
+    </section>
+
+    <!-- BLOGS TAB -->
+    <section id="tab-blogs" class="admin-panel hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-serif-luxury text-2xl font-bold">Technical Blogs (SEO Traffic)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Published articles automatically appear in <code>/sitemap.xml</code>.</p>
+        </div>
+        <button type="button" onclick="openBlogModal()" class="btn-gold px-5 py-2.5 rounded-xl text-sm">+ Publish Blog</button>
+      </div>
+      <div id="admin-blogs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- USERS TAB -->
+    <section id="tab-users" class="admin-panel hidden space-y-6">
+      <h2 class="font-serif-luxury text-2xl font-bold">Registered Users</h2>
+      <div class="glass-card rounded-3xl overflow-hidden">
+        <div id="admin-users-table" class="overflow-x-auto"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- HOTEL MODAL -->
+  <div id="hotel-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl w-full max-w-xl max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative border border-amber-500/30">
+      <button type="button" onclick="closeModal('hotel-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center">✕</button>
+      <h3 id="hotel-modal-title" class="font-serif-luxury text-2xl font-bold mb-5">Add Hotel</h3>
+      <form id="hotel-form" class="space-y-4">
+        <input type="hidden" id="hf-id">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Hotel Name</label>
+            <input id="hf-name" type="text" required placeholder="SW Grand Horizon" class="sw-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">City</label>
+            <input id="hf-city" type="text" required placeholder="Mumbai" class="sw-input">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Country</label>
+            <input id="hf-country" type="text" value="India" class="sw-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Rating (1-5)</label>
+            <input id="hf-rating" type="number" step="0.1" min="1" max="5" value="4.8" class="sw-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Star Class</label>
+            <select id="hf-stars" class="sw-input"><option value="5">5 Star</option><option value="4">4 Star</option><option value="3">3 Star</option></select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Address</label>
+          <input id="hf-address" type="text" required placeholder="Full street address" class="sw-input">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Image URL (or select preset)</label>
+          <div class="flex gap-2">
+            <input id="hf-image" type="text" value="/images/hotel-obsidian.svg" class="sw-input flex-1">
+            <select onchange="if(this.value) document.getElementById('hf-image').value=this.value;" class="sw-input !w-36">
+              <option value="">Presets</option>
+              <option value="/images/hotel-obsidian.svg">Obsidian</option>
+              <option value="/images/hotel-azure.svg">Azure Coast</option>
+              <option value="/images/hotel-summit.svg">Summit Lodge</option>
+              <option value="/images/hotel-royal.svg">Royal Palace</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Amenities (comma separated)</label>
+          <input id="hf-amenities" type="text" placeholder="Infinity Pool, Spa, Free WiFi, Rooftop Dining" class="sw-input">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Description</label>
+          <textarea id="hf-desc" rows="3" required placeholder="Describe the property..." class="sw-input"></textarea>
+        </div>
+        <label class="flex items-center gap-2 text-sm font-medium cursor-pointer">
+          <input id="hf-featured" type="checkbox" checked class="w-4 h-4 accent-amber-500"> Featured on Home Page
+        </label>
+        <button type="submit" class="btn-gold w-full py-3 rounded-xl text-sm">Save Hotel</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ROOM MODAL -->
+  <div id="room-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl w-full max-w-xl max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative border border-amber-500/30">
+      <button type="button" onclick="closeModal('room-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center">✕</button>
+      <h3 id="room-modal-title" class="font-serif-luxury text-2xl font-bold mb-5">Add Room &amp; Price</h3>
+      <form id="room-form" class="space-y-4">
+        <input type="hidden" id="rf-id">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Hotel</label>
+          <select id="rf-hotel" required class="sw-input"></select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Room Name</label>
+            <input id="rf-name" type="text" required placeholder="Royal Ocean Suite" class="sw-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Room Type</label>
+            <select id="rf-type" class="sw-input">
+              <option value="Deluxe">Deluxe</option>
+              <option value="Executive">Executive</option>
+              <option value="Suite">Suite</option>
+              <option value="Penthouse">Penthouse</option>
+              <option value="Villa">Villa</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Price (₹/night)</label>
+            <input id="rf-price" type="number" min="500" required placeholder="9500" class="sw-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Capacity</label>
+            <input id="rf-capacity" type="number" min="1" max="12" value="2" class="sw-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Total Units</label>
+            <input id="rf-total" type="number" min="1" value="5" class="sw-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Sq. Ft.</label>
+            <input id="rf-size" type="number" min="100" value="450" class="sw-input">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Image URL</label>
+          <div class="flex gap-2">
+            <input id="rf-image" type="text" value="/images/room-deluxe.svg" class="sw-input flex-1">
+            <select onchange="if(this.value) document.getElementById('rf-image').value=this.value;" class="sw-input !w-36">
+              <option value="">Presets</option>
+              <option value="/images/room-deluxe.svg">Deluxe</option>
+              <option value="/images/room-suite.svg">Suite</option>
+              <option value="/images/room-penthouse.svg">Penthouse</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Amenities (comma separated)</label>
+          <input id="rf-amenities" type="text" placeholder="King Bed, Balcony, Smart TV, Breakfast" class="sw-input">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Description</label>
+          <textarea id="rf-desc" rows="2" class="sw-input"></textarea>
+        </div>
+        <label class="flex items-center gap-2 text-sm font-medium cursor-pointer">
+          <input id="rf-available" type="checkbox" checked class="w-4 h-4 accent-amber-500"> Available for booking
+        </label>
+        <button type="submit" class="btn-gold w-full py-3 rounded-xl text-sm">Save Room</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DISCOUNT MODAL -->
+  <div id="discount-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl w-full max-w-xl max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative border border-amber-500/30">
+      <button type="button" onclick="closeModal('discount-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center">✕</button>
+      <h3 id="discount-modal-title" class="font-serif-luxury text-2xl font-bold mb-5">Add Discount Code</h3>
+      <form id="discount-form" class="space-y-4">
+        <input type="hidden" id="df-id">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Promo Code</label>
+            <input id="df-code" type="text" required placeholder="FESTIVE25" class="sw-input uppercase">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Offer Title</label>
+            <input id="df-title" type="text" required placeholder="Festive 25% Off" class="sw-input">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Type</label>
+            <select id="df-type" class="sw-input">
+              <option value="percent">Percent (%)</option>
+              <option value="fixed">Fixed (₹)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Value</label>
+            <input id="df-value" type="number" min="1" required placeholder="20" class="sw-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Min Amt (₹)</label>
+            <input id="df-min" type="number" min="0" value="0" class="sw-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Max Off (₹)</label>
+            <input id="df-max" type="number" min="0" value="0" class="sw-input">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Applies To</label>
+            <select id="df-hotel" class="sw-input"><option value="">All Hotels</option></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Valid From</label>
+            <input id="df-from" type="date" class="sw-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Valid Until</label>
+            <input id="df-until" type="date" class="sw-input">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Description</label>
+          <textarea id="df-desc" rows="2" class="sw-input" placeholder="Short promo terms..."></textarea>
+        </div>
+        <label class="flex items-center gap-2 text-sm font-medium cursor-pointer">
+          <input id="df-active" type="checkbox" checked class="w-4 h-4 accent-amber-500"> Active
+        </label>
+        <button type="submit" class="btn-gold w-full py-3 rounded-xl text-sm">Save Discount</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ADMIN ADD BOOKING MODAL -->
+  <div id="admin-booking-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative border border-amber-500/30">
+      <button type="button" onclick="closeModal('admin-booking-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center">✕</button>
+      <h3 class="font-serif-luxury text-2xl font-bold mb-1">Add Manual Booking</h3>
+      <p class="text-xs text-slate-500 mb-5">Create a reservation on behalf of a guest or walk-in customer.</p>
+      <form id="admin-booking-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Hotel</label>
+            <select id="ab-hotel" required class="sw-input"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Room</label>
+            <select id="ab-room" required class="sw-input"></select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Check-in</label>
+            <input id="ab-checkin" type="date" required class="sw-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Check-out</label>
+            <input id="ab-checkout" type="date" required class="sw-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Guests</label>
+            <input id="ab-guests" type="number" min="1" value="2" required class="sw-input">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Guest Name</label>
+            <input id="ab-name" type="text" required placeholder="Guest full name" class="sw-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Guest Email</label>
+            <input id="ab-email" type="email" required placeholder="guest@example.com" class="sw-input">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Contact No.</label>
+              <span id="ab-contact-counter" class="text-xs text-slate-400">0/10 digits</span>
+            </div>
+            <input id="ab-contact" type="tel" inputmode="numeric" maxlength="10" required placeholder="9876543210" class="sw-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Promo Code (Optional)</label>
+            <input id="ab-promo" type="text" placeholder="SWWELCOME20" class="sw-input uppercase">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Booking Status</label>
+            <select id="ab-status" class="sw-input">
+              <option value="confirmed">Confirmed</option>
+              <option value="checked_in">Checked In</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Payment Status</label>
+            <select id="ab-payment" class="sw-input">
+              <option value="paid">Paid</option>
+              <option value="pending">Pending</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Address / Notes</label>
+          <input id="ab-address" type="text" placeholder="Guest address" class="sw-input">
+        </div>
+        <button type="submit" class="btn-gold w-full py-3.5 rounded-xl text-sm">Create Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PUBLISH BLOG MODAL -->
+  <div id="blog-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl w-full max-w-xl max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative border border-amber-500/30">
+      <button type="button" onclick="closeModal('blog-modal')" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center">✕</button>
+      <h3 class="font-serif-luxury text-2xl font-bold mb-5">Publish Technical Blog</h3>
+      <form id="blog-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Title</label>
+          <input id="blf-title" type="text" required class="sw-input">
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Category</label>
+            <input id="blf-cat" type="text" value="Engineering" class="sw-input">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Cover Image</label>
+            <select id="blf-img" class="sw-input">
+              <option value="/images/blog-cloud-booking.svg">Cloud Architecture</option>
+              <option value="/images/blog-ai-hospitality.svg">AI Hospitality</option>
+              <option value="/images/blog-smart-iot.svg">Smart Room IoT</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">SEO Excerpt / Meta Description</label>
+          <textarea id="blf-excerpt" rows="2" required class="sw-input"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Keywords (comma separated)</label>
+          <input id="blf-keywords" type="text" placeholder="hotel tech, nodejs, seo" class="sw-input">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Article HTML Content</label>
+          <textarea id="blf-content" rows="5" required placeholder="<p>Your technical article...</p>" class="sw-input font-mono text-xs"></textarea>
+        </div>
+        <button type="submit" class="btn-gold w-full py-3 rounded-xl text-sm">Publish Post</button>
+      </form>
+    </div>
+  </div>
+
+  <footer id="sw-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/theme.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

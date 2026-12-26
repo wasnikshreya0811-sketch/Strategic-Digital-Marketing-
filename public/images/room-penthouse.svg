@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="phBg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050812"/><stop offset="60%" stop-color="#11192E"/><stop offset="100%" stop-color="#1E1815"/>
+    </linearGradient>
+    <radialGradient id="phGlow" cx="72%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/><stop offset="100%" stop-color="#050812" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="phGold" cx="30%" cy="62%" r="42%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.28"/><stop offset="100%" stop-color="#050812" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#phBg)"/>
+  <rect width="1200" height="750" fill="url(#phGlow)"/>
+  <rect width="1200" height="750" fill="url(#phGold)"/>
+  <!-- Double-height penthouse glass facade -->
+  <rect x="40" y="40" width="1120" height="440" rx="10" fill="#091124" stroke="#D4AF37" stroke-opacity="0.3" stroke-width="2"/>
+  <g fill="#FDE68A" opacity="0.24">
+    <rect x="100" y="210" width="55" height="250"/><rect x="180" y="130" width="75" height="330"/>
+    <rect x="520" y="170" width="80" height="290"/><rect x="760" y="100" width="90" height="360"/>
+    <rect x="920" y="190" width="60" height="270"/><rect x="1010" y="140" width="85" height="320"/>
+  </g>
+  <!-- Lounge sofa & fireplace glow -->
+  <rect x="110" y="540" width="440" height="100" rx="18" fill="#1E293B" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="150" y="510" width="120" height="50" rx="12" fill="#334155"/>
+  <rect x="300" y="510" width="120" height="50" rx="12" fill="#334155"/>
+  <!-- Coffee table -->
+  <rect x="640" y="590" width="320" height="38" rx="8" fill="#0F172A" stroke="#D4AF37" stroke-opacity="0.65" stroke-width="2"/>
+  <!-- Architectural halo chandelier -->
+  <ellipse cx="600" cy="145" rx="170" ry="30" stroke="#FDE68A" stroke-width="4" stroke-opacity="0.85"/>
+  <ellipse cx="600" cy="185" rx="105" ry="20" stroke="#F59E0B" stroke-width="3" stroke-opacity="0.7"/>
+  <rect x="0" y="640" width="1200" height="110" fill="#070B14"/>
+</svg>

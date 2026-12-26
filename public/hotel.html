@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Details &amp; Room Booking | SW Hotels</title>
+  <meta name="description" content="Explore luxury room types, nightly pricing, amenities, and active discount codes. Reserve your stay instantly at SW Hotels.">
+  <meta name="keywords" content="SW Hotels booking, reserve luxury suite, hotel room prices, instant booking confirmation">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sw-hotels.onrender.com/hotels">
+  <meta property="og:title" content="Hotel Details &amp; Booking | SW Hotels">
+  <meta property="og:description" content="Reserve rooms and suites directly with instant promo discount calculation.">
+  <meta property="og:url" content="https://sw-hotels.onrender.com/hotels">
+  <meta property="og:image" content="/images/hotel-obsidian.svg">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <script>(function(){try{if(localStorage.getItem('sw_hotels_theme')==='light'){document.documentElement.classList.remove('dark');}}catch(e){}})();</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="sw-navbar"></header>
+
+  <main id="hotel-detail-root" class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+    <div class="glass-card rounded-3xl h-96 skeleton mb-8"></div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="glass-card rounded-2xl h-64 skeleton"></div>
+      <div class="glass-card rounded-2xl h-64 skeleton"></div>
+    </div>
+  </main>
+
+  <!-- Booking Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="glass-card rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto p-6 sm:p-8 relative animate-fade-up border border-amber-500/30">
+      <button type="button" onclick="closeBookingModal()" aria-label="Close booking modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center hover:bg-rose-500/20 hover:text-rose-500 transition">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <p class="text-xs font-bold uppercase tracking-[0.2em] text-amber-600 dark:text-amber-300">Instant Reservation</p>
+      <h2 id="modal-room-title" class="font-serif-luxury text-2xl sm:text-3xl font-bold mt-1">Book Suite</h2>
+      <p id="modal-hotel-subtitle" class="text-sm text-slate-500 dark:text-slate-400 mt-1"></p>
+
+      <form id="booking-form" class="mt-6 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="bk-checkin" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Check-in</label>
+            <input id="bk-checkin" type="date" required class="sw-input">
+          </div>
+          <div>
+            <label for="bk-checkout" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Check-out</label>
+            <input id="bk-checkout" type="date" required class="sw-input">
+          </div>
+          <div>
+            <label for="bk-guests" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Guests</label>
+            <select id="bk-guests" class="sw-input"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="bk-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Full Name</label>
+            <input id="bk-name" type="text" required placeholder="Enter guest name" class="sw-input">
+          </div>
+          <div>
+            <label for="bk-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Email</label>
+            <input id="bk-email" type="email" required placeholder="guest@example.com" class="sw-input">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="bk-contact" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Contact No.</label>
+              <span id="bk-contact-counter" class="text-xs text-slate-400">0/10 digits</span>
+            </div>
+            <input id="bk-contact" type="tel" inputmode="numeric" maxlength="10" required placeholder="10-digit mobile number" class="sw-input">
+          </div>
+          <div>
+            <label for="bk-address" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Address</label>
+            <input id="bk-address" type="text" placeholder="City, State" class="sw-input">
+          </div>
+        </div>
+
+        <div>
+          <label for="bk-promo" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Discount / Promo Code (Optional)</label>
+          <div class="flex gap-2">
+            <input id="bk-promo" type="text" placeholder="e.g. SWWELCOME20" class="sw-input uppercase flex-1">
+            <button type="button" id="apply-promo-btn" class="px-5 py-2.5 rounded-xl text-sm font-semibold border border-amber-500/40 text-amber-600 dark:text-amber-300 hover:bg-amber-500/15 transition">Apply</button>
+          </div>
+          <p id="promo-feedback" class="text-xs mt-1.5 hidden"></p>
+        </div>
+
+        <div>
+          <label for="bk-requests" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Special Requests</label>
+          <textarea id="bk-requests" rows="2" placeholder="High floor, airport pickup, early check-in..." class="sw-input"></textarea>
+        </div>
+
+        <!-- Price Summary -->
+        <div class="rounded-2xl p-4 bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-amber-500/20 space-y-2 text-sm">
+          <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400" id="sum-nights-label">Room × 1 night</span><span id="sum-subtotal" class="font-semibold">₹0</span></div>
+          <div id="sum-discount-row" class="hidden justify-between text-emerald-600 dark:text-emerald-400"><span>Discount (<span id="sum-discount-code"></span>)</span><span id="sum-discount-amount">-₹0</span></div>
+          <div class="flex justify-between pt-2 border-t border-slate-300 dark:border-slate-700 text-base font-extrabold">
+            <span>Total Payable</span>
+            <span id="sum-total" class="text-amber-600 dark:text-amber-300">₹0</span>
+          </div>
+        </div>
+
+        <button id="confirm-booking-btn" type="submit" class="btn-gold w-full py-3.5 rounded-xl text-sm font-bold">
+          Confirm Reservation
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <footer id="sw-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/theme.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/hotels.js"></script>
+</body>
+</html>

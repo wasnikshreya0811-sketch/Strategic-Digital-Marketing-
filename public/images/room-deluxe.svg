@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="dlBg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0C1220"/><stop offset="50%" stop-color="#172033"/><stop offset="100%" stop-color="#0B0F18"/>
+    </linearGradient>
+    <radialGradient id="dlGlow" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.28"/><stop offset="100%" stop-color="#0C1220" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#dlBg)"/>
+  <rect width="1200" height="750" fill="url(#dlGlow)"/>
+  <!-- Fluted accent wall -->
+  <g stroke="#1E293B" stroke-width="6">
+    <line x1="120" y1="0" x2="120" y2="620"/><line x1="180" y1="0" x2="180" y2="620"/>
+    <line x1="240" y1="0" x2="240" y2="620"/><line x1="300" y1="0" x2="300" y2="620"/>
+    <line x1="900" y1="0" x2="900" y2="620"/><line x1="960" y1="0" x2="960" y2="620"/>
+    <line x1="1020" y1="0" x2="1020" y2="620"/><line x1="1080" y1="0" x2="1080" y2="620"/>
+  </g>
+  <!-- Wall art frame -->
+  <rect x="440" y="110" width="320" height="190" rx="6" fill="#0F172A" stroke="#D4AF37" stroke-width="3" stroke-opacity="0.75"/>
+  <circle cx="600" cy="205" r="56" stroke="#FDE68A" stroke-width="2" stroke-opacity="0.55"/>
+  <path d="M470 250 Q600 135 730 250" stroke="#D4AF37" stroke-width="2.5" stroke-opacity="0.7" fill="none"/>
+  <!-- Deluxe bed -->
+  <rect x="270" y="370" width="660" height="240" rx="16" fill="#0F172A" stroke="#D4AF37" stroke-opacity="0.3"/>
+  <rect x="310" y="395" width="275" height="72" rx="14" fill="#F1F5F9" fill-opacity="0.9"/>
+  <rect x="615" y="395" width="275" height="72" rx="14" fill="#F1F5F9" fill-opacity="0.9"/>
+  <rect x="270" y="478" width="660" height="132" rx="12" fill="#27344A"/>
+  <rect x="270" y="545" width="660" height="65" rx="8" fill="#D4AF37" fill-opacity="0.45"/>
+  <!-- Brass wall sconces -->
+  <rect x="195" y="255" width="16" height="70" rx="8" fill="#FDE68A"/>
+  <rect x="989" y="255" width="16" height="70" rx="8" fill="#FDE68A"/>
+  <rect x="0" y="610" width="1200" height="140" fill="#080C14"/>
+</svg>

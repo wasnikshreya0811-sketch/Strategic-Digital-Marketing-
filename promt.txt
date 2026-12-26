@@ -1,0 +1,25 @@
+Web application type : Hotel Booking web application
+Tech stack:
+fe: Html,TAilwand css,js
+be: Nodejs,SQLIte DB
+ 
+User Best UI/UX with Animation . Make it mobile friendly
+IMP: application should be rander deployable
+Brand Name: SW Hotels (create logo)
+web theme: by default dark (Toggle light/dark)
+
+Users (Actors):
+1. User(name,Email,Contact no.(max 10 digits),Address,Password(SHA 256))
+2. Admin (Email: shreya@gmail.com , Default Password:shreya123)
+
+Admin Controls/Responcibilities:
+1. add Hotels
+2. add  rooms and prices
+3. add discounts
+4. view bookings / add bookings
+
+SEO:
+add meta title,meta Desc,meta keywords in order to rank website on Google Search engine and Bing search.
+Make sure the website should rank within a month and also to get somw traffic add extra page Blogs!
+Create 2-3 Blogs on Technical Topics within images 
+

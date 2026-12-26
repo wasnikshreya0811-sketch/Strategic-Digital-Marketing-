@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="swGold" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="swBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#090D16"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#swBg)"/>
+  <rect x="3" y="3" width="58" height="58" rx="13" stroke="url(#swGold)" stroke-width="1.5" stroke-opacity="0.65"/>
+  <!-- Minimalist architectural arch + crown apex -->
+  <path d="M16 44V26C16 17.1634 23.1634 10 32 10C40.8366 10 48 17.1634 48 26V44" stroke="url(#swGold)" stroke-width="2" stroke-linecap="round" stroke-opacity="0.4"/>
+  <path d="M32 14L35 19H29L32 14Z" fill="url(#swGold)"/>
+  <!-- Monogram S W -->
+  <text x="32" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="22" letter-spacing="1" fill="url(#swGold)">SW</text>
+  <line x1="20" y1="48" x2="44" y2="48" stroke="url(#swGold)" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.8"/>
+</svg>

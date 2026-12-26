@@ -1,0 +1,26 @@
+{
+  "name": "sw-hotels",
+  "version": "1.0.0",
+  "description": "SW Hotels - Luxury Hotel Booking & Management Platform with Admin Controls, SEO & Technical Blogs",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "sql.js": "^1.12.0"
+  },
+  "keywords": [
+    "hotel-booking",
+    "sw-hotels",
+    "nodejs",
+    "sqlite",
+    "tailwindcss",
+    "render"
+  ],
+  "license": "MIT"
+}

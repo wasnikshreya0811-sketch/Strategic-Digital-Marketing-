@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | SW Hotels Account &amp; Admin Portal</title>
+  <meta name="description" content="Sign in to your SW Hotels account to view bookings, manage stays, or access the admin control panel.">
+  <meta name="keywords" content="SW Hotels login, guest sign in, hotel admin portal">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://sw-hotels.onrender.com/login">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <script>(function(){try{if(localStorage.getItem('sw_hotels_theme')==='light'){document.documentElement.classList.remove('dark');}}catch(e){}})();</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="sw-navbar"></header>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-16 relative overflow-hidden">
+    <div class="absolute top-12 left-1/4 w-72 h-72 rounded-full bg-amber-500/15 blur-[110px] pointer-events-none"></div>
+    <div class="w-full max-w-md glass-card rounded-3xl p-8 sm:p-10 relative z-10 animate-fade-up border border-amber-500/25">
+      <div class="text-center mb-8">
+        <p class="text-xs font-bold uppercase tracking-[0.25em] text-amber-600 dark:text-amber-300 mb-2">Welcome Back</p>
+        <h1 class="font-serif-luxury text-3xl font-bold">Sign In to SW Hotels</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Guests and Administrators sign in here.</p>
+      </div>
+
+      <form id="login-form" class="space-y-5">
+        <div>
+          <label for="login-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Email Address</label>
+          <input id="login-email" type="email" required placeholder="you@example.com" class="sw-input">
+        </div>
+        <div>
+          <label for="login-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Password</label>
+          <input id="login-password" type="password" required placeholder="Enter your password" class="sw-input">
+        </div>
+        <button id="login-submit" type="submit" class="btn-gold w-full py-3.5 rounded-xl text-sm font-bold">Sign In</button>
+      </form>
+
+      <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 text-center text-sm text-slate-600 dark:text-slate-400">
+        New to SW Hotels? <a href="/register" class="font-bold text-amber-600 dark:text-amber-300 hover:underline">Create an account</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="sw-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/theme.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="rySky" x1="600" y1="0" x2="600" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B0914"/><stop offset="55%" stop-color="#1D1629"/><stop offset="100%" stop-color="#4A2E25"/>
+    </linearGradient>
+    <radialGradient id="ryGlow" cx="50%" cy="55%" r="45%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.35"/><stop offset="100%" stop-color="#0B0914" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#rySky)"/>
+  <rect width="1200" height="750" fill="url(#ryGlow)"/>
+  <!-- Modern heritage palace hotel silhouettes -->
+  <rect x="220" y="340" width="760" height="310" rx="4" fill="#100D18" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- Domes -->
+  <path d="M510 340 C510 210, 690 210, 690 340 Z" fill="#161120" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="2"/>
+  <path d="M600 180 L600 225" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
+  <path d="M290 340 C290 265, 400 265, 400 340 Z" fill="#140F1D" stroke="#D4AF37" stroke-opacity="0.4" stroke-width="1.8"/>
+  <path d="M800 340 C800 265, 910 265, 910 340 Z" fill="#140F1D" stroke="#D4AF37" stroke-opacity="0.4" stroke-width="1.8"/>
+  <!-- Illuminated Royal Arches -->
+  <g fill="#F59E0B" fill-opacity="0.45">
+    <path d="M280 650 V490 C280 445, 340 445, 340 490 V650 Z"/>
+    <path d="M390 650 V490 C390 445, 450 445, 450 490 V650 Z"/>
+    <path d="M530 650 V470 C530 410, 670 410, 670 470 V650 Z" fill-opacity="0.65"/>
+    <path d="M750 650 V490 C750 445, 810 445, 810 490 V650 Z"/>
+    <path d="M860 650 V490 C860 445, 920 445, 920 490 V650 Z"/>
+  </g>
+  <!-- Upper terrace lights -->
+  <g fill="#FDE68A" opacity="0.65">
+    <rect x="275" y="385" width="44" height="32" rx="4"/><rect x="365" y="385" width="44" height="32" rx="4"/>
+    <rect x="520" y="370" width="160" height="38" rx="6"/><rect x="790" y="385" width="44" height="32" rx="4"/>
+    <rect x="880" y="385" width="44" height="32" rx="4"/>
+  </g>
+  <!-- Reflecting courtyard pool -->
+  <rect x="0" y="650" width="1200" height="100" fill="#07060C"/>
+  <rect x="320" y="668" width="560" height="46" rx="8" fill="#F59E0B" fill-opacity="0.16" stroke="#D4AF37" stroke-opacity="0.3"/>
+</svg>

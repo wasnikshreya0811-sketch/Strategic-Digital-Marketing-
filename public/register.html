@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | SW Hotels Member Registration</title>
+  <meta name="description" content="Create your free SW Hotels guest account to manage bookings and unlock member-only hotel discounts.">
+  <meta name="keywords" content="SW Hotels register, create hotel account, luxury hotel membership">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://sw-hotels.onrender.com/register">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <script>(function(){try{if(localStorage.getItem('sw_hotels_theme')==='light'){document.documentElement.classList.remove('dark');}}catch(e){}})();</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="sw-navbar"></header>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-14 relative overflow-hidden">
+    <div class="absolute bottom-10 right-1/4 w-72 h-72 rounded-full bg-amber-500/15 blur-[110px] pointer-events-none"></div>
+    <div class="w-full max-w-lg glass-card rounded-3xl p-8 sm:p-10 relative z-10 animate-fade-up border border-amber-500/25">
+      <div class="text-center mb-8">
+        <p class="text-xs font-bold uppercase tracking-[0.25em] text-amber-600 dark:text-amber-300 mb-2">Join SW Hotels</p>
+        <h1 class="font-serif-luxury text-3xl font-bold">Create Guest Account</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Passwords are secured with SHA-256 cryptographic hashing.</p>
+      </div>
+
+      <form id="register-form" class="space-y-4">
+        <div>
+          <label for="reg-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Full Name</label>
+          <input id="reg-name" type="text" required placeholder="e.g. Rohan Sharma" class="sw-input">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="reg-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Email Address</label>
+            <input id="reg-email" type="email" required placeholder="you@example.com" class="sw-input">
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="reg-contact" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Contact No.</label>
+              <span id="reg-contact-counter" class="text-xs text-slate-400">0/10 digits</span>
+            </div>
+            <input id="reg-contact" type="tel" inputmode="numeric" maxlength="10" required placeholder="9876543210" class="sw-input">
+          </div>
+        </div>
+        <div>
+          <label for="reg-address" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Address</label>
+          <input id="reg-address" type="text" required placeholder="Street, City, State" class="sw-input">
+        </div>
+        <div>
+          <label for="reg-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Password (min 6 chars)</label>
+          <input id="reg-password" type="password" minlength="6" required placeholder="Create a strong password" class="sw-input">
+        </div>
+        <button id="reg-submit" type="submit" class="btn-gold w-full py-3.5 rounded-xl text-sm font-bold mt-2">Create Account</button>
+      </form>
+
+      <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 text-center text-sm text-slate-600 dark:text-slate-400">
+        Already have an account? <a href="/login" class="font-bold text-amber-600 dark:text-amber-300 hover:underline">Sign In</a>
+      </div>
+    </div>
+  </main>
+
+  <footer id="sw-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/theme.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

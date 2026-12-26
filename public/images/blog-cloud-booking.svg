@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="b1Bg" x1="0" y1="0" x2="1200" y2="675" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050814"/><stop offset="50%" stop-color="#0F172A"/><stop offset="100%" stop-color="#1E1B2E"/>
+    </linearGradient>
+    <radialGradient id="b1GlowA" cx="35%" cy="48%" r="40%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.32"/><stop offset="100%" stop-color="#050814" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b1GlowB" cx="68%" cy="45%" r="40%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.28"/><stop offset="100%" stop-color="#050814" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#b1Bg)"/>
+  <rect width="1200" height="675" fill="url(#b1GlowA)"/>
+  <rect width="1200" height="675" fill="url(#b1GlowB)"/>
+  <!-- Subtle perspective grid -->
+  <g stroke="#334155" stroke-opacity="0.28" stroke-width="1">
+    <line x1="0" y1="540" x2="1200" y2="540"/><line x1="0" y1="590" x2="1200" y2="590"/>
+    <line x1="0" y1="640" x2="1200" y2="640"/>
+    <line x1="600" y1="340" x2="80" y2="675"/><line x1="600" y1="340" x2="360" y2="675"/>
+    <line x1="600" y1="340" x2="840" y2="675"/><line x1="600" y1="340" x2="1120" y2="675"/>
+  </g>
+  <!-- Architecture Nodes: Client -> Edge -> Node.js -> SQLite -->
+  <g>
+    <rect x="140" y="250" width="160" height="120" rx="16" fill="#0B1324" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.8"/>
+    <rect x="172" y="284" width="96" height="12" rx="6" fill="#38BDF8" fill-opacity="0.7"/>
+    <rect x="172" y="310" width="68" height="8" rx="4" fill="#94A3B8" fill-opacity="0.5"/>
+    <rect x="172" y="330" width="84" height="8" rx="4" fill="#334155"/>
+
+    <rect x="415" y="190" width="180" height="140" rx="18" fill="#0F172A" stroke="#F59E0B" stroke-width="2.5" stroke-opacity="0.9"/>
+    <circle cx="505" cy="246" r="24" stroke="#FDE68A" stroke-width="2.5" fill="#F59E0B" fill-opacity="0.18"/>
+    <rect x="455" y="286" width="100" height="10" rx="5" fill="#FDE68A" fill-opacity="0.7"/>
+
+    <rect x="415" y="370" width="180" height="110" rx="18" fill="#0F172A" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.65"/>
+    <rect x="455" y="405" width="100" height="10" rx="5" fill="#38BDF8" fill-opacity="0.65"/>
+    <rect x="455" y="428" width="76" height="8" rx="4" fill="#64748B"/>
+
+    <!-- Database Cylinders -->
+    <g transform="translate(760, 210)">
+      <ellipse cx="90" cy="40" rx="85" ry="26" fill="#1E293B" stroke="#D4AF37" stroke-width="2"/>
+      <path d="M5 40 V190 A85 26 0 0 0 175 190 V40" fill="#0B1221" stroke="#D4AF37" stroke-width="2"/>
+      <ellipse cx="90" cy="95" rx="85" ry="22" fill="none" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.5"/>
+      <ellipse cx="90" cy="145" rx="85" ry="22" fill="none" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.5"/>
+    </g>
+    <!-- Fiber-optic connecting paths -->
+    <path d="M300 310 C355 310, 355 260, 415 260" stroke="#38BDF8" stroke-width="3" stroke-dasharray="8 6"/>
+    <path d="M300 310 C355 310, 355 425, 415 425" stroke="#38BDF8" stroke-width="2.5" stroke-opacity="0.6"/>
+    <path d="M595 260 C675 260, 675 280, 760 280" stroke="#FDE68A" stroke-width="3"/>
+    <path d="M595 425 C675 425, 675 360, 760 360" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="6 6"/>
+    <!-- Floating glowing nodes -->
+    <circle cx="300" cy="310" r="6" fill="#38BDF8"/><circle cx="415" cy="260" r="6" fill="#FDE68A"/>
+    <circle cx="595" cy="260" r="6" fill="#FDE68A"/><circle cx="760" cy="280" r="6" fill="#D4AF37"/>
+    <circle cx="990" cy="180" r="4" fill="#38BDF8" opacity="0.7"/><circle cx="1040" cy="270" r="5" fill="#FDE68A" opacity="0.6"/>
+    <circle cx="240" cy="150" r="4" fill="#F59E0B" opacity="0.7"/>
+  </g>
+</svg>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Hotels &amp; Suites | SW Hotels Luxury Collection</title>
+  <meta name="description" content="Browse and filter SW Hotels luxury properties across Mumbai, Goa, Shimla, and Jaipur. Compare room categories, nightly rates, amenities, and active discount codes.">
+  <meta name="keywords" content="SW Hotels list, book luxury rooms India, hotel rooms and prices, Mumbai Goa Shimla Jaipur hotels">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sw-hotels.onrender.com/hotels">
+  <meta property="og:title" content="Explore Luxury Hotels &amp; Suites | SW Hotels">
+  <meta property="og:description" content="Compare luxury properties, room prices, and book instantly with exclusive promo codes.">
+  <meta property="og:url" content="https://sw-hotels.onrender.com/hotels">
+  <meta property="og:image" content="/images/hotel-obsidian.svg">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <script>(function(){try{if(localStorage.getItem('sw_hotels_theme')==='light'){document.documentElement.classList.remove('dark');}}catch(e){}})();</script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' };</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/custom.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <header id="sw-navbar"></header>
+
+  <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-10 animate-fade-up">
+      <p class="text-xs font-bold uppercase tracking-[0.25em] text-amber-600 dark:text-amber-300 mb-2">Discover Stays</p>
+      <h1 class="font-serif-luxury text-3xl sm:text-5xl font-bold">Our Hotels &amp; Suites</h1>
+      <p class="text-slate-600 dark:text-slate-400 mt-3 max-w-2xl">Filter by city, nightly budget, rating, or amenities to find your ideal SW Hotels sanctuary.</p>
+    </div>
+
+    <!-- Filters Bar -->
+    <div class="glass-card rounded-2xl p-5 mb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+      <div class="lg:col-span-2">
+        <label for="filter-search" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Search</label>
+        <input id="filter-search" type="text" placeholder="Search hotel name, city, amenity..." class="sw-input">
+      </div>
+      <div>
+        <label for="filter-city" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">City</label>
+        <select id="filter-city" class="sw-input">
+          <option value="all">All Cities</option>
+        </select>
+      </div>
+      <div>
+        <label for="filter-price" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Max Starting Price</label>
+        <select id="filter-price" class="sw-input">
+          <option value="0">Any Price</option>
+          <option value="8000">Under ₹8,000</option>
+          <option value="12000">Under ₹12,000</option>
+          <option value="20000">Under ₹20,000</option>
+        </select>
+      </div>
+      <div>
+        <label for="filter-sort" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Sort By</label>
+        <select id="filter-sort" class="sw-input">
+          <option value="featured">Featured</option>
+          <option value="rating">Highest Rated</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="results-count" class="text-sm text-slate-500 dark:text-slate-400 mb-6"></div>
+    <div id="hotels-list-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+      <div class="glass-card rounded-2xl h-96 skeleton"></div>
+      <div class="glass-card rounded-2xl h-96 skeleton"></div>
+      <div class="glass-card rounded-2xl h-96 skeleton"></div>
+    </div>
+  </main>
+
+  <footer id="sw-footer"></footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/theme.js"></script>
+  <script src="/js/layout.js"></script>
+  <script src="/js/hotels.js"></script>
+</body>
+</html>
